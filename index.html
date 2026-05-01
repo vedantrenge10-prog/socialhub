@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SocialHub</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="loader">
+  <div class="spinner"></div>
+  <h2>Loading SocialHub...</h2>
+</div>
+<nav>
+  <h2>SocialHub</h2>
+  <button onclick="toggleDarkMode()">🌙</button>
+</nav>
+
+<div class="container">
+
+<div class="sidebar">
+  <a href="#" onclick="showPage('home')">🏠 Home</a>
+  <a href="#" onclick="showPage('profile')">👤 Profile</a>
+  <a href="#" onclick="showPage('messages')">💬 Messages</a>
+  <a href="#" onclick="showPage('notifications')">🔔 Notifications</a>
+</div>
+
+<div class="content">
+
+<section id="home" class="page">
+    <div class="hero-box">
+  <h1>Welcome to SocialHub 🚀</h1>
+  <p>Connect, share and grow with your community.</p>
+  <button onclick="showPage('profile')">View Profile</button>
+</div>
+
+<h1>Home Feed</h1>
+
+<div class="stories">
+
+  <!-- Your Story -->
+  <div class="story-item">
+    <div class="story-ring your-story">
+      <img src="myphoto.jpeg" class="story-img" onclick="openStory(this.src,'Your Story')">
+      <span class="add-story">+</span>
+    </div>
+    <span>Your Story</span>
+  </div>
+
+  <!-- Rahul -->
+  <div class="story-item">
+    <div class="story-ring">
+      <img src="https://randomuser.me/api/portraits/men/32.jpg" class="story-img" onclick="openStory(this.src,'Rahul')">
+    </div>
+    <span>Rahul</span>
+  </div>
+
+  <!-- Priya -->
+  <div class="story-item">
+    <div class="story-ring">
+      <img src="https://randomuser.me/api/portraits/women/44.jpg" class="story-img" onclick="openStory(this.src,'Priya')">
+    </div>
+    <span>Priya</span>
+  </div>
+
+  <!-- Amit -->
+  <div class="story-item">
+    <div class="story-ring">
+      <img src="https://randomuser.me/api/portraits/men/52.jpg" class="story-img" onclick="openStory(this.src,'Amit')">
+    </div>
+    <span>Amit</span>
+  </div>
+
+  <!-- Neha -->
+  <div class="story-item">
+    <div class="story-ring">
+      <img src="https://randomuser.me/api/portraits/women/65.jpg" class="story-img" onclick="openStory(this.src,'Neha')">
+    </div>
+    <span>Neha</span>
+  </div>
+
+</div>
+
+<div class="create-post">
+  <input type="text" id="postInput" placeholder="What's on your mind?">
+
+  <input type="file" id="postImage" accept="image/*">
+
+  <button onclick="addPost()">Post</button>
+</div>
+
+<div id="postContainer">
+  
+ 
+  
+  <div class="post">
+
+  <h3>Aarav Mehta</h3>
+  <p>Grinding daily to achieve goals 💻🔥</p>
+
+  <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200" class="post-photo">
+
+  <!-- Buttons -->
+  <div class="post-actions">
+    <button onclick="likePost(this)">Like</button>
+    <button onclick="toggleComment(this)">Comment</button>
+    <button onclick="sharePost()">Share</button>
+  </div>
+
+  <!-- Comment box -->
+  <div class="comment-box">
+    <input type="text" placeholder="Write a comment...">
+    <button onclick="addComment(this)">Post</button>
+  </div>
+
+  <!-- Comments show -->
+  <div class="comments"></div>
+
+</div>
+
+<div class="post">
+  <h3>Riya Kapoor</h3>
+  <p>Sunset vibes after a productive day 🌇✨</p>
+
+  <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200" class="post-photo">
+
+  <button onclick="likePost(this)">Like</button>
+  <button>Comment</button>
+  <button>Share</button>
+</div>
+
+<div class="post">
+  <h3>Karan Verma</h3>
+  <p>Work setup looking clean today ☕🚀</p>
+
+  <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1200" class="post-photo">
+
+  <button onclick="likePost(this)">Like</button>
+  <button>Comment</button>
+  <button>Share</button>
+  s</div>
+</div>
+
+</section>
+<section id="profile" class="page">
+
+  <!-- Cover -->
+  <div class="cover"></div>
+
+  <!-- Profile Layout -->
+  <div class="profile-container">
+
+    <!-- LEFT: Profile pic -->
+    <div class="profile-left">
+      <img src="myphoto.jpeg" class="profile-pic">
+    </div>
+
+    <!-- RIGHT: Info -->
+    <div class="profile-right">
+      <h2>Vedant & Pranay</h2>
+      <p class="bio">Web Developer 💻 | Building my own social media 🔥</p>
+
+      <div class="profile-stats">
+        <div><h3>12</h3><span>Posts</span></div>
+        <div><h3>1.2K</h3><span>Followers</span></div>
+        <div><h3>540</h3><span>Following</span></div>
+      </div>
+
+      <button class="edit-btn">Edit Profile</button>
+    </div>
+
+  </div>
+
+  <!-- POSTS GRID -->
+  <div class="profile-posts">
+
+    <img src="https://picsum.photos/300/300?1">
+    <img src="https://picsum.photos/300/300?2">
+    <img src="https://picsum.photos/300/300?3">
+    <img src="https://picsum.photos/300/300?4">
+    <img src="https://picsum.photos/300/300?5">
+    <img src="https://picsum.photos/300/300?6">
+
+  </div>
+
+</section>
+<section id="messages" class="page">
+
+<h1>Messages</h1>
+
+<!-- CHAT LIST -->
+<div id="chatList">
+
+  <div class="chat-user" onclick="openChatScreen('Rahul','https://randomuser.me/api/portraits/men/32.jpg')">
+    <img src="https://randomuser.me/api/portraits/men/32.jpg">
+    <div>
+      <h4>Rahul</h4>
+      <small>Hey bro 👋</small>
+    </div>
+  </div>
+
+  <div class="chat-user" onclick="openChatScreen('Priya','https://randomuser.me/api/portraits/women/44.jpg')">
+    <img src="https://randomuser.me/api/portraits/women/44.jpg">
+    <div>
+      <h4>Priya</h4>
+      <small>Nice post 🔥</small>
+    </div>
+  </div>
+
+  <div class="chat-user" onclick="openChatScreen('Amit','https://randomuser.me/api/portraits/men/52.jpg')">
+    <img src="https://randomuser.me/api/portraits/men/52.jpg">
+    <div>
+      <h4>Amit</h4>
+      <small>Project done?</small>
+    </div>
+  </div>
+  <div class="chat-user" onclick="openChatScreen('Neha','https://randomuser.me/api/portraits/women/65.jpg')">
+  <img src="https://randomuser.me/api/portraits/women/65.jpg">
+  <div>
+    <h4>Neha</h4>
+    <small>See you soon 😊</small>
+  </div>
+</div>
+
+<div class="chat-user" onclick="openChatScreen('Rohan','https://randomuser.me/api/portraits/men/75.jpg')">
+  <img src="https://randomuser.me/api/portraits/men/75.jpg">
+  <div>
+    <h4>Rohan</h4>
+    <small>Let's meet 🤝</small>
+  </div>
+</div>
+
+<div class="chat-user" onclick="openChatScreen('Sneha','https://randomuser.me/api/portraits/women/22.jpg')">
+  <img src="https://randomuser.me/api/portraits/women/22.jpg">
+  <div>
+    <h4>Sneha</h4>
+    <small>Good morning ☀️</small>
+  </div>
+</div>
+
+<div class="chat-user" onclick="openChatScreen('Karan','https://randomuser.me/api/portraits/men/41.jpg')">
+  <img src="https://randomuser.me/api/portraits/men/41.jpg">
+  <div>
+    <h4>Karan</h4>
+    <small>Game tonight? 🎮</small>
+  </div>
+</div>
+
+<div class="chat-user" onclick="openChatScreen('Pooja','https://randomuser.me/api/portraits/women/33.jpg')">
+  <img src="https://randomuser.me/api/portraits/women/33.jpg">
+  <div>
+    <h4>Pooja</h4>
+    <small>Nice pic 📸</small>
+  </div>
+</div>
+
+<div class="chat-user" onclick="openChatScreen('Aditya','https://randomuser.me/api/portraits/men/29.jpg')">
+  <img src="https://randomuser.me/api/portraits/men/29.jpg">
+  <div>
+    <h4>Aditya</h4>
+    <small>Call me later 📞</small>
+  </div>
+</div>
+
+<div class="chat-user" onclick="openChatScreen('Anjali','https://randomuser.me/api/portraits/women/50.jpg')">
+  <img src="https://randomuser.me/api/portraits/women/50.jpg">
+  <div>
+    <h4>Anjali</h4>
+    <small>Working now 💻</small>
+  </div>
+</div>
+
+</div>
+
+<!-- CHAT BOX (hidden initially) -->
+<div id="chatScreen" style="display:none;">
+
+  <div class="chat-header">
+    <button onclick="backToList()">⬅</button>
+    <img id="chatImg">
+    <h3 id="chatName"></h3>
+  </div>
+
+  <div class="chat-body" id="chatBody"></div>
+
+  <div class="send-box">
+    <input type="text" placeholder="Type message...">
+    <button>Send</button>
+  </div>
+
+</div>
+
+</section>
+<section id="notifications" class="page">
+
+<h1>Notifications <span class="badge">7</span></h1>
+
+<div class="notify-card unread">
+  <h3>❤️ Rahul liked your post</h3>
+  <p>2 minutes ago</p>
+</div>
+
+<div class="notify-card unread">
+  <h3>👤 Priya started following you</h3>
+  <p>10 minutes ago</p>
+</div>
+
+<div class="notify-card unread">
+  <h3>💬 Amit commented: Awesome bro!</h3>
+  <p>1 hour ago</p>
+</div>
+
+<div class="notify-card">
+  <h3>📸 Neha mentioned you in a story</h3>
+  <p>Yesterday</p>
+</div>
+
+<div class="notify-card">
+  <h3>🔥 Rohan liked 3 of your posts</h3>
+  <p>Yesterday</p>
+</div>
+
+<div class="notify-card">
+  <h3>🎉 Sneha reacted to your comment</h3>
+  <p>2 days ago</p>
+</div>
+
+<div class="notify-card">
+  <h3>👥 Karan and 2 others followed you</h3>
+  <p>3 days ago</p>
+</div>
+
+</section>
+
+</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
